@@ -1,0 +1,41 @@
+# Bot de PRATIQUE micro (argent fictif, aucun ordre réel) sans PC : remplace la tâche Windows TradeMarketMicroPaper.
+# ÉTEINT tant que la variable du dépôt MICRO_NUAGE ne vaut pas « oui ».
+# Le solde, les achats et le journal sont gardés sur la branche micro-etat. Aucune clé.
+name: Micro paper
+
+on:
+  schedule:
+    - cron: "7,37 13-21 * * 1-5"   # UTC ; le bot ne fait rien hors des heures de marché de Montréal
+  workflow_dispatch:                # à la main : essai, rien n'est enregistré
+  pull_request:
+    paths: ["micro/**", ".github/workflows/micro-paper.yml"]
+
+permissions: { contents: write }
+concurrency: { group: micro-paper, cancel-in-progress: false }
+
+jobs:
+  passe:
+    if: github.event_name != 'schedule' || vars.MICRO_NUAGE == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { TZ: America/Toronto, PYTHONUTF8: "1", VRAI: "${{ github.event_name == 'schedule' }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -q "pandas==2.2.2" "numpy<2.1" "yfinance==0.2.66"
+      - name: Une passe
+        run: |
+          F="paper_state.json paper_micro.csv micro_paper.log"
+          git config user.name "micro-paper"; git config user.email "micro-paper@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin micro-etat >/dev/null; then
+            git fetch -q origin micro-etat; git worktree add -q ../etat origin/micro-etat
+            for f in $F; do [ ! -e ../etat/$f ] || cp ../etat/$f micro/; done
+          elif [ "$VRAI" = true ]; then
+            echo "::error::branche micro-etat absente : y copier d'abord l'état du PC (micro/GITHUB.md)"; exit 1
+          fi
+          if [ "$VRAI" != true ]; then python micro/micro_paper.py --force; python micro/micro_paper.py --rapport; exit 0; fi
+          python micro/micro_paper.py
+          cmp -s micro/paper_state.json ../etat/paper_state.json && exit 0   # marché fermé
+          for f in $F; do [ ! -e micro/$f ] || cp micro/$f ../etat/; done
+          cd ../etat && git add -A && git commit -qm "passe $(date '+%F %H:%M')" && git push -q origin HEAD:refs/heads/micro-etat
