@@ -1,0 +1,7 @@
+date_heure,action,symbole,prix_cad,quantite,montant_cad,frais_cad,profit_net_cad,raison,cash_apres
+2026-11-23 12:14,ACHAT,MSFT,717.5815,0.033446,24.00,1.00,,8.2% sous le haut 10 j,25.00
+2026-11-23 12:14,ACHAT,ZEB.TO,71.7400,0.334541,24.00,1.00,,7.0% sous le haut 10 j,0.00
+2026-12-18 09:30,VENTE,MSFT,642.6726,0.033446,21.49,1.00,-4.51,arret -8%,20.49
+2026-12-18 09:30,VENTE,ZEB.TO,68.0900,0.334541,22.78,1.00,-3.22,duree 19 j,42.27
+2026-12-18 09:30,ACHAT,MSFT,642.6726,0.037344,24.00,1.00,,6.7% sous le haut 10 j,17.27
+2026-12-18 09:30,ACHAT,AAPL,479.9204,0.033909,16.27,1.00,,6.2% sous le haut 10 j,0.00
