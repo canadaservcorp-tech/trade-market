@@ -359,3 +359,7 @@
 2026-12-30 09:40 AAPL: garde (+2.94 %, 8 j)
 2026-12-30 09:40 Aucun signal d'achat (seuil 5 %). Plus fortes baisses : MSFT +0.9%, IWM +0.8%, AAPL +0.8%
 2026-12-30 09:40 Cash fictif : 0.00 $, positions : ['MSFT', 'AAPL']
+2026-12-30 10:14 MSFT: garde (+4.28 %, 8 j)
+2026-12-30 10:14 AAPL: garde (+2.70 %, 8 j)
+2026-12-30 10:14 Aucun signal d'achat (seuil 5 %). Plus fortes baisses : IWM +1.1%, AAPL +1.0%, SPY +0.6%
+2026-12-30 10:14 Cash fictif : 0.00 $, positions : ['MSFT', 'AAPL']
